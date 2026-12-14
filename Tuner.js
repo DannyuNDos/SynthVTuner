@@ -115,10 +115,9 @@ function baseNoteToMidiPitch(str) {
             return 11 + 60 + (octave - 4) * 12;
     }
     SV.showMessageBox("Invalid base note: " + str);
-    SV.finish();
 }
 function strToCents(str) {
-    const numAndDenom = str.split("/");
+    var numAndDenom = str.split("/");
     if (2 == numAndDenom.length) {
         const num = parseInt(numAndDenom[0]);
         const denom = parseInt(numAndDenom[1]);
@@ -126,7 +125,7 @@ function strToCents(str) {
             return 1200 * Math.log2(num / denom);
         }
     }
-    const numAndDenom = str.split("\\");
+    numAndDenom = str.split("\\");
     if (2 == numAndDenom.length) {
         const num = parseInt(numAndDenom[0]);
         const denom = parseInt(numAndDenom[1]);
@@ -135,17 +134,28 @@ function strToCents(str) {
         }
     }
     SV.showMessageBox("Invalid interval: " + str);
-    SV.finish();
 };
 
+function edoGen(edo) {
+    var result = [];
+    for (var i = 1; i <= edo; ++i) {
+        result.push(i + "\\" + edo);
+    }
+    return result;
+}
+
 tuning = {
-    "12edo": ["1\\12", "2\\12", "3\\12", "4\\12", "5\\12", "6\\12", "7\\12", "8\\12", "9\\12", "10\\12", "11\\12", "12\\12"],
+    "12edo": edoGen(12),
     "19edo meantone[12] sLsLLsLsLsLL": ["1\\19", "3\\19", "4\\19", "6\\19", "8\\19", "9\\19", "11\\19", "12\\19", "14\\19", "15\\19", "17\\19", "19\\19"],
+    "19edo": edoGen(19),
     "22edo pajara[12] LLsLLLLLsLLL": ["2\\22", "4\\22", "5\\22", "7\\22", "9\\22", "11\\22", "13\\22", "15\\22", "16\\22", "18\\22", "20\\22", "22\\22"],
+    "22edo": edoGen(22),
     "31edo meantone[12] sLsLLsLsLsLL": ["2\\31", "5\\31", "7\\31", "10\\31", "13\\31", "15\\31", "18\\31", "20\\31", "23\\31", "25\\31", "28\\31", "31\\31"],
+    "31edo": edoGen(31),
     "12edo subset of 72edo": ["6\\72", "12\\72", "18\\72", "24\\72", "30\\72", "36\\72", "42\\72", "48\\72", "54\\72", "60\\72", "66\\72", "72\\72"],
-    "19-limit just intonation": ["17/16", "9/8", "19/16", "5/4", "4/3", "17/12", "3/2", "19/12", "5/3", "16/9", "17/9", "2/1"],
-    "7-limit just intonation": ["21/20", "9/8", "7/6", "5/4", "21/16", "7/5", "3/2", "63/40", "5/3", "7/4", "15/8", "2/1"]
+    "72edo": edoGen(72),
+    "19-limit just intonation": ["17/16", "9/8", "19/16", "5/4", "4/3", "17/12", "3/2", "8/5", "17/10", "9/5", "19/10", "2/1"],
+    "7-limit just intonation": ["21/20", "9/8", "6/5", "5/4", "4/3", "7/5", "3/2", "8/5", "5/3", "7/4", "15/8", "2/1"]
 };
 
 var textBoxValue = SV.create("WidgetValue");
@@ -238,7 +248,7 @@ function getSidePanelSectionState() {
                     {
                         "type": "TextArea",
                         "value": textAreaValue,
-                        "height": 300
+                        "height": 500
                     }
                 ]
             },
